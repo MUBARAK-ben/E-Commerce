@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aurelia Store | Modern E-Commerce</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">AURELIA<span>.</span></a>
+      
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search products, apparel, tech..." />
+      </div>
+
+      <div class="nav-actions">
+        <button id="trackOrderBtn" class="btn-outline">Track Order</button>
+        <button id="cartToggleBtn" class="btn-primary">
+          Cart (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero">
+    <div class="container hero-content">
+      <span class="badge">New Season Collection</span>
+      <h1>Curated Essentials for Everyday Excellence</h1>
+      <p>Discover tailored fashion, minimalist tech accessories, and lifestyle goods built to last.</p>
+      <a href="#catalogue" class="btn-primary">Shop Collection</a>
+    </div>
+  </section>
+
+  <!-- Main Product Catalogue -->
+  <main id="catalogue" class="container section">
+    <div class="section-header">
+      <h2>Product Catalogue</h2>
+      <div class="filter-tabs" id="categoryFilters">
+        <button class="filter-btn active" data-category="all">All</button>
+        <button class="filter-btn" data-category="fashion">Fashion</button>
+        <button class="filter-btn" data-category="tech">Tech</button>
+        <button class="filter-btn" data-category="accessories">Accessories</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid">
+      <!-- Products injected dynamically via app.js -->
+    </div>
+  </main>
+
+  <!-- Slide-out Shopping Cart Drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Your Shopping Cart</h3>
+      <button class="close-btn" id="closeCartBtn">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items injected dynamically -->
+    </div>
+
+    <div class="cart-footer">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₦0</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery</span>
+        <span id="cartShipping">₦2,500</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span id="cartTotal">₦0</span>
+      </div>
+      <button id="proceedCheckoutBtn" class="btn-primary full-width">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Checkout Details</h3>
+        <button class="close-btn" id="closeCheckoutBtn">&times;</button>
+      </div>
+      <form id="checkoutForm">
+        <div class="form-group">
+          <label for="customerName">Full Name</label>
+          <input type="text" id="customerName" required placeholder="e.g. Amina Bello" />
+        </div>
+        <div class="form-group">
+          <label for="customerEmail">Email Address</label>
+          <input type="email" id="customerEmail" required placeholder="amina@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="customerAddress">Delivery Address</label>
+          <textarea id="customerAddress" rows="2" required placeholder="Street, City, State"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="paymentMethod">Payment Method</label>
+          <select id="paymentMethod">
+            <option value="Card">Debit / Credit Card</option>
+            <option value="Bank Transfer">Instant Bank Transfer</option>
+            <option value="Pay on Delivery">Pay on Delivery</option>
+          </select>
+        </div>
+        <div class="checkout-total">
+          <span>Amount Payable:</span>
+          <strong id="modalTotal">₦0</strong>
+        </div>
+        <button type="submit" class="btn-primary full-width">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Order Tracking Modal -->
+  <div class="modal" id="trackingModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Order Tracking</h3>
+        <button class="close-btn" id="closeTrackingBtn">&times;</button>
+      </div>
+      <div id="trackingBody">
+        <p class="muted">Enter your Order ID (e.g., <strong>ORD-84920</strong>) or view your latest placed order below.</p>
+        <div class="track-input-group">
+          <input type="text" id="orderIdInput" placeholder="Enter Order ID" />
+          <button id="searchOrderBtn" class="btn-primary">Track</button>
+        </div>
+        <div id="trackingResult" class="tracking-status"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Aurelia Commerce. Built with modular HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
